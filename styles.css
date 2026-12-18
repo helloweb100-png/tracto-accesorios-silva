@@ -285,6 +285,12 @@ html.js .manifest .w.on{color:var(--texto)}
 .shot--c2 img{transform:scale(1.7)!important;transform-origin:50% 90%}
 .panel__media--duo .panel__mini{position:absolute;right:12px;bottom:12px;width:32%;height:auto;aspect-ratio:3/4;z-index:5;border:1px solid rgba(199,206,214,.6);box-shadow:0 10px 30px rgba(0,0,0,.6);border-radius:14px}
 .panel__media--duo .panel__mini img{transform:none;translate:none}
+.panel__media--mosaic{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:3px;background:var(--asfalto)}
+.panel__media--mosaic .shot{height:auto;min-height:0}
+.panel__media--mosaic .shot::before{display:none}
+.panel__media--mosaic .shot::after{background:linear-gradient(to top,rgba(10,12,15,.55),transparent 32%)}
+.panel__media--mosaic .shot--wide{grid-column:1/-1}
+.panel__media--mosaic .shot--tall{grid-row:span 2}
 .panel__body{position:relative;z-index:3;display:grid;gap:.9rem;align-content:start;padding:1.4rem 1.3rem 1.6rem}
 .panel__body p{color:var(--texto-2)}
 .panel__n{color:var(--rojo-t);letter-spacing:.2em}
@@ -343,10 +349,10 @@ html.js .zoom__cta.on{opacity:1;transform:none}
 .cap__cta{margin:.2rem .85rem .85rem}
 .cap-ui,.floor{display:none}
 .legal{font-size:.75rem;color:var(--cromo-2);margin-top:2rem;max-width:80ch}
-.gorras.is-3d .scene{--cw:210px;--ch:280px;--R:250px;perspective:1400px;height:410px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.gorras.is-3d .scene{--cw:210px;--ch:280px;--R:330px;perspective:1850px;height:410px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .gorras.is-3d .scene.grabbing{cursor:grabbing}
 .gorras.is-3d .ring{display:block;position:relative;width:var(--cw);height:var(--ch);margin:0;transform-style:preserve-3d;will-change:transform;-webkit-box-reflect:below 10px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
-.gorras.is-3d .cap{position:absolute;inset:0;transform:rotateY(calc(var(--i)*90deg)) translateZ(var(--R));backface-visibility:visible}
+.gorras.is-3d .cap{position:absolute;inset:0;transform:rotateY(calc(var(--i)*360deg/var(--n,4))) translateZ(var(--R));backface-visibility:visible}
 .gorras.is-3d .cap__cta{display:none}
 .gorras.is-3d .cap__img{flex:1;aspect-ratio:auto}
 .gorras.is-3d .floor{display:block;position:absolute;left:50%;bottom:150px;width:min(80vw,640px);height:90px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(215,25,45,.75),transparent 70%);filter:blur(22px);pointer-events:none}
@@ -371,7 +377,7 @@ html.js .zoom__cta.on{opacity:1;transform:none}
 .piel__side{display:grid;gap:1.2rem;align-content:start}
 .chips--light li{border-color:#9AA5B1;color:#2a313a}
 .piel__side .btn{justify-self:start}
-.piel__cols{display:grid;gap:1rem}
+.piel__cols{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .pcol{display:grid;gap:1rem;align-content:start;will-change:transform}
 .piel .shot{box-shadow:0 18px 40px -18px rgba(20,24,29,.55)}
 
@@ -573,7 +579,7 @@ html.js .marker{display:block}
   .cat.is-pinned .panel__bg{font-size:15rem;top:-1rem}
   .cat:not(.is-pinned) .panel{flex-basis:44vw}
 
-  .gorras.is-3d .scene{--cw:280px;--ch:373px;--R:380px;height:540px}
+  .gorras.is-3d .scene{--cw:280px;--ch:373px;--R:440px;perspective:1620px;height:540px}
   .gorras.is-3d .floor{bottom:190px}
   .gorras__head{max-width:900px}
 

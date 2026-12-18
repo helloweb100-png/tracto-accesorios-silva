@@ -452,6 +452,7 @@ safe(() => {
   const stage = $("#zoomStage");
   if (!sec || !stage) return;
   const pts = $$(".pt", stage);
+  const N = pts.length;
   const items = $$("#zoomList li");
   const bg = $("#zoomBg");
   const cta = $("#zoomCta");
@@ -476,8 +477,8 @@ safe(() => {
       if (bg) { bg.style.setProperty("--bgx", `${(-p * s.vw * 0.55).toFixed(0)}px`); bg.style.setProperty("--bgo", (1 - clamp(p / 0.6)).toFixed(3)); }
       if (title) title.style.setProperty("--to", (p < 0.2 ? 1 - p / 0.2 : 0).toFixed(3));
     }
-    const n = reduce ? 6 : p < 0.55 ? 0 : Math.min(6, Math.floor((p - 0.55) / 0.06) + 1);
-    let act = p < 0.55 ? -1 : clamp(Math.floor(((p - 0.55) / 0.45) * 6), 0, 5);
+    const n = reduce ? N : p < 0.55 ? 0 : Math.min(N, Math.floor((p - 0.55) / 0.06) + 1);
+    let act = p < 0.55 ? -1 : clamp(Math.floor(((p - 0.55) / 0.45) * N), 0, N - 1);
     if (manual >= 0 && now < manualUntil) act = manual;
     act = Math.min(act, n - 1);
     const k = `${n}|${act}|${p > 0.88}`;
@@ -501,6 +502,7 @@ const ringCtl = safe(() => {
   if (!sec || !ring || !scene || reduce) return null;
   sec.classList.add("is-3d");
   const caps = $$(".cap", ring);
+  const N = caps.length, STEP = 360 / N;
   const name = $("#capName"), desc = $("#capDesc"), cta = $("#capCta"), ctaT = $("#capCtaT");
   let angle = 0, target = null, dragging = false, hover = false, pauseUntil = 0, front = -1, visible = false;
   let startX = 0, startA = 0, swapT = 0;
@@ -523,8 +525,8 @@ const ringCtl = safe(() => {
   setFront(0, true);
 
   const step = (dir) => {
-    const base = target !== null ? target : Math.round(angle / 90) * 90;
-    target = base + dir * 90;
+    const base = target !== null ? target : Math.round(angle / STEP) * STEP;
+    target = base + dir * STEP;
     pauseUntil = performance.now() + 6000;
   };
   $("#capPrev").addEventListener("click", () => step(-1));
@@ -542,7 +544,7 @@ const ringCtl = safe(() => {
   const end = () => {
     if (!dragging) return;
     dragging = false; scene.classList.remove("grabbing");
-    target = Math.round(angle / 90) * 90;
+    target = Math.round(angle / STEP) * STEP;
     pauseUntil = performance.now() + 6000;
   };
   scene.addEventListener("pointerup", end);
@@ -561,22 +563,22 @@ const ringCtl = safe(() => {
       }
       ring.style.transform = `rotateY(${(-angle).toFixed(2)}deg)`;
       caps.forEach((c, i) => {
-        const cs = Math.cos(((i * 90 - angle) * Math.PI) / 180);
+        const cs = Math.cos(((i * STEP - angle) * Math.PI) / 180);
         const k = (cs + 1) / 2;
         c.style.opacity = (0.35 + 0.65 * k).toFixed(3);
         c.style.filter = `brightness(${(0.45 + 0.55 * k).toFixed(3)})`;
       });
-      setFront(((Math.round(angle / 90) % 4) + 4) % 4);
+      setFront(((Math.round(angle / STEP) % N) + N) % N);
     },
   };
 });
 if (ringCtl) tasks.push((dt, s, now) => ringCtl.update(dt, s, now));
 
 /* ==========================================================================
-   S6 · PIEL: parallax por columnas
+   S6 · COLGANTES: parallax por columnas
    ========================================================================== */
 safe(() => {
-  const sec = $("#piel");
+  const sec = $("#colgantes");
   const cols = $$(".pcol");
   if (!sec || !cols.length || reduce) return;
   tasks.push((dt, s) => {
