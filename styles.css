@@ -271,6 +271,9 @@ html.js .manifest .w.on{color:var(--texto)}
 .cat__marks i{width:22px;height:4px;background:#2a313a;border-radius:2px;transition:background .4s,box-shadow .4s}
 .cat__marks i.on{background:var(--rojo);box-shadow:0 0 10px rgba(215,25,45,.8)}
 .cat__swipe{color:var(--ambar);animation:nudge 1.6s ease-in-out infinite}
+.cat__nav{display:flex;gap:.6rem}
+.cat__nav .arrow{width:48px;height:48px}
+.cat__nav .arrow:disabled{opacity:.3;cursor:default;pointer-events:none}
 @keyframes nudge{50%{transform:translateX(8px)}}
 .cat__road{order:3;height:4px;margin:.4rem 0 0;background:repeating-linear-gradient(90deg,var(--cromo) 0 18px,transparent 18px 36px);background-size:36px 4px;opacity:.28;animation:roadX 1s linear infinite}
 @keyframes roadX{to{background-position:-36px 0}}
@@ -569,7 +572,7 @@ html.js .marker{display:block}
   .cat.is-pinned .cat__sticky{position:sticky;top:0;height:100svh;overflow:hidden;padding-top:calc(var(--head-h) + .8rem)}
   .cat.is-pinned .cat__head{margin-bottom:.4rem}
   .cat.is-pinned .cat__head h2{font-size:clamp(2rem,4.4vw,3.6rem)}
-  .cat.is-pinned .cat__swipe{display:none}
+  .cat.is-pinned .cat__swipe,.cat.is-pinned .cat__nav{display:none}
   .cat.is-pinned .cat__track{flex:1;overflow:visible;scroll-snap-type:none;width:max-content;gap:24px;padding:0 7vw;align-items:center;will-change:transform}
   .cat.is-pinned .panel{flex:0 0 min(80vw,1040px);height:min(72svh,640px);flex-direction:row;transform:scale(.94);transition:transform .6s var(--ease),border-color .4s}
   .cat.is-pinned .panel.is-active{transform:scale(1);border-color:rgba(199,206,214,.7)}

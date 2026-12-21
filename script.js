@@ -421,6 +421,14 @@ safe(() => {
   window.addEventListener("load", layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 
+  /* Flechas (solo cuando el catálogo no está fijado): avanzan un producto */
+  const prev = $("#catPrev");
+  const next = $("#catNext");
+  const pitch = () => (panels[0] ? panels[0].getBoundingClientRect().width + 16 : 1);
+  const go = (dir) => track.scrollBy({ left: dir * pitch(), behavior: reduce ? "auto" : "smooth" });
+  if (prev) prev.addEventListener("click", () => go(-1));
+  if (next) next.addEventListener("click", () => go(1));
+
   tasks.push((dt, s) => {
     if (pinned) {
       const r = cat.getBoundingClientRect();
@@ -440,6 +448,12 @@ safe(() => {
     } else {
       const pw = panels[0] ? panels[0].getBoundingClientRect().width + 16 : 1;
       setActive(clamp(Math.round(track.scrollLeft / pw), 0, panels.length - 1));
+      if (prev && next) {
+        const atStart = track.scrollLeft <= 4;
+        const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+        if (prev.disabled !== atStart) prev.disabled = atStart;
+        if (next.disabled !== atEnd) next.disabled = atEnd;
+      }
     }
   });
 });
