@@ -321,6 +321,26 @@ safe(() => {
   });
 });
 
+/* Cinta de fotos (móvil): avanza sola y también se desliza con el dedo */
+safe(() => {
+  const ribbon = $(".ribbon");
+  const track = $(".ribbon__track");
+  if (!ribbon || !track) return;
+  let pos = 0, holdUntil = 0;
+  const hold = () => { holdUntil = performance.now() + 4000; };
+  ["touchstart", "touchend", "pointerdown", "pointerup", "wheel"].forEach((ev) => ribbon.addEventListener(ev, hold, { passive: true }));
+  tasks.push((dt, s, now) => {
+    if (reduce || !ribbon.clientWidth) return;
+    if (now < holdUntil) { pos = ribbon.scrollLeft; return; }
+    const r = ribbon.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > s.vh) return;
+    const half = (track.scrollWidth + 12) / 2;
+    pos += dt * 17;
+    if (pos >= half) pos -= half;
+    ribbon.scrollLeft = pos;
+  });
+});
+
 /* ==========================================================================
    S1 · CINTA: velocidad extra con el scroll
    ========================================================================== */
