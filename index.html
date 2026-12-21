@@ -730,6 +730,15 @@
   <span class="wa-float__btn"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
 </a>
 
+<!-- Visor para ampliar las fotos de los productos -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="lightbox__close" type="button" id="lbClose" aria-label="Cerrar foto">×</button>
+  <figure class="lightbox__fig">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
 <script src="script.js" defer></script>
 </body>
 </html>

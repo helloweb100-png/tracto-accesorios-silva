@@ -718,6 +718,73 @@ safe(() => {
 });
 
 /* ==========================================================================
+   VISOR DE FOTOS: al tocar una foto de producto se abre completa
+   ========================================================================== */
+safe(() => {
+  const box = $("#lightbox");
+  const big = $("#lbImg");
+  const cap = $("#lbCap");
+  const closeBtn = $("#lbClose");
+  if (!box || !big || !closeBtn) return;
+  const PHOTO = ".panel__media .shot, .piel .shot, .hero__stack .shot, .cap__img";
+  let back = null, openedAt = 0;
+
+  const open = (frame) => {
+    const im = $("img", frame);
+    if (!im) return;
+    big.src = im.currentSrc || im.src;
+    big.alt = im.alt || "";
+    cap.textContent = im.alt || "";
+    back = document.activeElement;
+    openedAt = performance.now();
+    box.hidden = false;
+    closeBtn.focus({ preventScroll: true });
+  };
+  const close = () => {
+    if (box.hidden) return;
+    box.hidden = true;
+    big.removeAttribute("src");
+    if (back && back.focus) back.focus({ preventScroll: true });
+    back = null;
+  };
+
+  /* Clic o toque normal (en el anillo 3D de gorras se maneja aparte, para no confundirlo con arrastrar) */
+  document.addEventListener("click", (e) => {
+    const frame = e.target.closest(PHOTO);
+    if (!frame || frame.closest(".gorras.is-3d .scene")) return;
+    open(frame);
+  });
+  const scene = $("#scene");
+  if (scene) {
+    let down = null;
+    scene.addEventListener("pointerdown", (e) => {
+      const frame = e.button === 0 ? e.target.closest(".cap__img") : null;
+      down = frame ? { frame, x: e.clientX, y: e.clientY, t: performance.now() } : null;
+    });
+    scene.addEventListener("pointerup", (e) => {
+      const d = down;
+      down = null;
+      if (!d || !scene.closest(".gorras.is-3d")) return;
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || performance.now() - d.t > 700) return;
+      open(d.frame);
+    });
+  }
+
+  /* Cerrar: botón, tocar fuera de la foto o Escape */
+  closeBtn.addEventListener("click", close);
+  box.addEventListener("click", (e) => {
+    if (performance.now() - openedAt < 350) return;
+    if (!e.target.closest("img, figcaption, .lightbox__close")) close();
+  });
+  box.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "Tab") { e.preventDefault(); closeBtn.focus({ preventScroll: true }); }
+  });
+});
+
+/* ==========================================================================
    BUCLE ÚNICO
    ========================================================================== */
 let lastT = performance.now(), lastY = window.scrollY, lastGeo = 0;
